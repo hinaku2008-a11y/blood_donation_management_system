@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Notifications{% endblock %}{% block content %}
+<div class="page-heading"><div><span class="eyebrow">UPDATES</span><h2 class="fw-bold">Notifications</h2></div></div><div class="panel">{% for n in notifications %}<div class="list-row"><div>{{n.message}}<div class="small text-secondary">{{n.created_at.strftime('%d %b %Y, %I:%M %p')}}</div></div>{% if not n.is_read %}<span class="badge text-bg-danger">New</span>{% endif %}</div>{% else %}<p class="text-secondary mb-0">You're all caught up.</p>{% endfor %}</div>{% endblock %}

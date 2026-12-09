@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Welcome{% endblock %}
+{% block content %}
+<section class="hero rounded-4 p-4 p-lg-5 mb-5">
+ <div class="row align-items-center g-4"><div class="col-lg-7">
+  <span class="eyebrow">DONATE • CONNECT • SAVE LIVES</span>
+  <h1 class="display-4 fw-bold mt-3">A small act.<br><span class="text-red">A lasting impact.</span></h1>
+  <p class="lead text-secondary mt-3">A trusted coordination platform that helps donors and people seeking blood connect with clearer, faster communication.</p>
+  <div class="d-flex flex-wrap gap-3 mt-4"><a class="btn btn-danger btn-lg rounded-pill px-4" href="{{ url_for('auth.register') }}">Get started</a><a class="btn btn-outline-dark btn-lg rounded-pill px-4" href="{{ url_for('auth.login') }}">Sign in</a></div>
+ </div><div class="col-lg-5"><div class="hero-art"><div class="blood-drop">♥</div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="floating-note">One community<br><strong>Many helping hands</strong></div></div></div></div>
+</section>
+<div class="text-center mb-4"><span class="eyebrow">HOW IT WORKS</span><h2 class="fw-bold">One platform, three roles</h2></div>
+<div class="row g-4 mb-5">
+ {% for icon,title,desc in [('♡','Donors','Create a profile, manage availability and view nearby blood requests.'),('＋','Recipients','Post a blood request and track its progress.'),('⌘','Administrators','Manage accounts, coordinate requests and monitor activity.')] %}
+ <div class="col-md-4"><div class="feature-card h-100"><div class="feature-icon">{{ icon }}</div><h5 class="fw-bold">{{ title }}</h5><p class="text-secondary mb-0">{{ desc }}</p></div></div>
+ {% endfor %}
+</div>
+<div class="alert alert-light border small"><strong>Important:</strong> The platform is for coordination only. Medical eligibility, compatibility and transfusion decisions must be made by qualified professionals and authorized blood banks.</div>
+{% endblock %}
